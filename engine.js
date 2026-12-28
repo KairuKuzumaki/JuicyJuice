@@ -1,11 +1,14 @@
 'use strict';
 const MIME = { wav: 'audio/wav', mp3: 'audio/mpeg', flac: 'audio/flac', m4a: 'audio/mp4', ogg: 'audio/ogg', opus: 'audio/ogg', aiff: 'audio/aiff' };
 const Engine = {
-  SIZE: 32232419, w: null, bytes: null, warming: null, got: 0, now: null,
+  FILES: ['ffmpeg-core.wasm.1.bin', 'ffmpeg-core.wasm.2.bin'], SIZE: 32232419, w: null, bytes: null, warming: null, got: 0, now: null,
   warm() {   // fetch the converter in the background so the first video starts quickly
     return this.warming ||= (async () => {
-      const r = await fetch('ffmpeg-core.wasm'); if (!r.ok) throw new Error('net'); const parts = []; let n = 0;
-      if (r.body?.getReader) { const q = r.body.getReader(); for (;;) { const { done, value } = await q.read(); if (done) break; parts.push(value); n += value.length; this.got = Math.min(1, n / this.SIZE); } } else parts.push(await r.arrayBuffer());
+      const parts = []; let n = 0;
+      for (const f of this.FILES) {
+        const r = await fetch(f); if (!r.ok) throw new Error('net');
+        if (r.body?.getReader) { const q = r.body.getReader(); for (;;) { const { done, value } = await q.read(); if (done) break; parts.push(value); n += value.length; this.got = Math.min(1, n / this.SIZE); } } else parts.push(await r.arrayBuffer());
+      }
       this.bytes = new Blob(parts); this.got = 1;
     })().catch((e) => { this.warming = null; this.got = 0; throw e; });
   },

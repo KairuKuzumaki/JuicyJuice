@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>juicyJuice</title>
+<meta name="claude:search" content="A video to audio converter that runs in the browser. You drop or pick a video and it saves the sound as WAV, MP3, FLAC, M4A, OGG, OPUS or AIFF while a glass fills with animated swirling juice. Three looks, color sliders, a pixel cherry icon. Also called a sound extractor or video to MP3 tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1128">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="juicyJuice"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-look="cherry">
+<div id="app">
+  <div id="back" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header>
+    <img src="cherry.png" alt="" class="px" width="32" height="32">
+    <h1>juicyJuice</h1>
+    <button id="gear" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+  <main>
+    <section id="left">
+      <button id="drop" class="glass"><img src="cherry.png" alt="" class="px"><b>drag your juice</b><span id="sub">any video file, or click to browse</span></button>
+      <input type="file" id="pick" accept="video/*,audio/*,.mkv,.avi,.flv,.wmv,.mts,.m2ts,.ts,.vob,.mxf" multiple hidden>
+      <div id="results" class="glass" role="region" aria-label="Finished sounds" hidden><h2>Fresh juice</h2><p id="tip"></p><ul id="list"></ul><div class="foot"><button id="again">Juice another</button><button id="all" class="main">Save all</button></div></div>
+      <div id="settings" class="glass" role="region" aria-label="Settings" hidden>
+        <div class="scroll">
+          <h2>Look</h2>
+          <div class="row three" id="looks"><button data-look="cherry">Midnight Cherry</button><button data-look="tall">Tall Glass</button><button data-look="arcade">Arcade</button></div>
+          <h2>Juice color <i class="sw" id="swJuice"></i></h2>
+          <div class="sliders" data-k="juice"></div>
+          <h2>Interface color <i class="sw" id="swUi"></i></h2>
+          <div class="sliders" data-k="ui"></div>
+          <button id="reset">Reset colors for this look</button>
+          <h2>WAV, FLAC and AIFF quality</h2>
+          <div class="row two" data-opt="bits"><button data-v="16">16-bit</button><button data-v="24">24-bit</button></div>
+          <label class="check"><input type="checkbox" id="glassOn"> Bend light through the glass</label>
+        </div>
+      </div>
+    </section>
+    <section id="cup" aria-label="Conversion progress">
+      <canvas id="juice" aria-hidden="true"></canvas>
+      <svg id="tumbler" viewBox="0 0 230 370" aria-hidden="true"><path class="g1" d="M36 74H194L176 338Q174 350 162 350H68Q56 350 54 338Z"></path><path class="g2" d="M36 74H194L176 338Q174 350 162 350H68Q56 350 54 338Z"></path><path class="g3" d="M57 96L70 316"></path></svg>
+      <div id="file" class="pill" hidden></div>
+      <div id="lens" class="glass" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><strong id="pct">0%</strong><span id="status">ready to juice</span></div>
+      <div id="after"><p id="note" role="status"></p><button id="act" hidden></button></div>
+    </section>
+  </main>
+  <footer><span>pour into</span><div id="formats"></div></footer>
+  <div id="over" aria-hidden="true">let go to juice it</div>
+</div>
+<script src="fluid.js"></script><script src="engine.js"></script><script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
